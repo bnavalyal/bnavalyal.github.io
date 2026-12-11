@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bhoomika Vijay Navalyal — CSE Portfolio Blog</title>
+  <meta name="description" content="Personal portfolio blog of Bhoomika Vijay Navalyal, B.Tech Computer Science and Engineering student at REVA University exploring Cybersecurity and Web Development." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --navy: #0f172a;
+      --navy-mid: #1e3a8a;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --teal-border: #99f6e4;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+      --radius: 12px;
+      --max-w: 1080px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 76px;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--navy-mid);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--teal);
+      display: inline-block;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.35rem;
+      align-items: center;
+    }
+
+    nav a {
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.18s ease;
+    }
+
+    nav a:hover {
+      color: var(--navy-mid);
+      text-decoration: none;
+    }
+
+    .menu-btn {
+      display: none;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.42rem 0.7rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    /* Main Container */
+    main {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 2.25rem 1.25rem 4rem;
+    }
+
+    section {
+      padding: 2.6rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-kicker {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--teal);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.35rem;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding-top: 1.2rem;
+      padding-bottom: 3rem;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      max-width: 100%;
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid var(--teal-border);
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      color: var(--navy);
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.65rem;
+    }
+
+    .hero-role {
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--navy-mid);
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-intro {
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 1.02rem;
+      margin-bottom: 1.65rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+    }
+
+    .btn:hover {
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--navy-mid);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #172e6e;
+      box-shadow: 0 6px 14px rgba(30, 58, 138, 0.18);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--navy);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--navy-mid);
+      color: var(--navy-mid);
+    }
+
+    /* Grids & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: 1.2rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 1.15rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+
+    .card:hover {
+      border-color: #cbd5e1;
+      transform: translateY(-2px);
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .edu-meta {
+      font-size: 0.85rem;
+      color: var(--teal);
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+    }
+
+    /* Skill Chips */
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.35rem;
+    }
+
+    .chip {
+      background: var(--surface-soft);
+      color: var(--navy);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.26rem 0.62rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    .chip-teal {
+      background: var(--teal-soft);
+      color: var(--teal);
+      border-color: var(--teal-border);
+    }
+
+    .card-links {
+      margin-top: 0.85rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .status-tag {
+      display: inline-block;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 0.74rem;
+      color: var(--navy-mid);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 0.16rem 0.5rem;
+      border-radius: 5px;
+      margin-bottom: 0.5rem;
+    }
+
+    .note-muted {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* Contact Box */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      gap: 1rem;
+    }
+
+    .contact-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-val {
+      font-weight: 600;
+      font-size: 0.94rem;
+      word-break: break-word;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 1.25rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 760px) {
+      main {
+        padding: 1.4rem 1rem 3rem;
+        width: 100%;
+      }
+
+      .hero h1 {
+        font-size: 1.78rem;
+      }
+
+      .hero-badge {
+        font-size: 0.75rem;
+        line-height: 1.35;
+      }
+
+      .card {
+        padding: 1.1rem;
+      }
+
+      .menu-btn {
+        display: inline-block;
+      }
+
+      nav ul {
+        display: none;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0.9rem 1.25rem 1.2rem;
+        gap: 0.8rem;
+        box-shadow: 0 10px 20px rgba(15, 23, 42, 0.07);
+      }
+
+      nav ul.open {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="#top"><span class="brand-dot" aria-hidden="true"></span>Bhoomika Navalyal</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navList">Menu</button>
+      <nav aria-label="Primary navigation">
+        <ul id="navList">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#activities">Activities 1–4</a></li>
+          <li><a href="#achievements">Achievements</a></li>
+          <li><a href="#learning">Learning</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- A. Hero Section -->
+    <section class="hero">
+      <div class="hero-badge">B.Tech CSE (3rd Semester) · REVA University, Bengaluru</div>
+      <h1>Bhoomika Vijay Navalyal</h1>
+      <p class="hero-role">Computer Science Engineering Student · Cybersecurity &amp; Web Development</p>
+      <p class="hero-intro">
+        Undergraduate engineering student building practical Python, web development, and application security projects while
+        documenting consistent coursework and open-source progress.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#contact">Contact Me</a>
+        <a class="btn btn-outline" href="https://github.com/bnavalyal" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+        <a class="btn btn-outline" href="https://www.linkedin.com/in/bhoomika-vijay-navalyal" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
+      </div>
+    </section>
+
+    <!-- B. About Me -->
+    <section id="about">
+      <div class="section-kicker">01 / Profile</div>
+      <h2>About Me</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div>
+            <h3>Academic Background</h3>
+            <p>
+              I am Bhoomika Vijay Navalyal, a 3rd-semester B.Tech Computer Science and Engineering student (IoT &amp; Blockchain)
+              at <strong>REVA University, Bengaluru</strong> (Expected Graduation: 2029), building on a
+              <strong>Diploma in Computer Science</strong> from Ramaiah Polytechnic, Bengaluru (2023–2025).
+            </p>
+            <p>
+              My goal is to strengthen my foundation across software engineering and cybersecurity, contribute reliably to
+              technical teams, and grow through real-world projects and internships.
+            </p>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <h3>Focus &amp; Practical Approach</h3>
+            <p>
+              I enjoy turning core concepts into working utilities—whether building full-stack web apps with Python, FastAPI,
+              React, and MySQL, practicing algorithmic problem-solving, or exploring web application security with Burp Suite
+              and OWASP ZAP in controlled lab setups.
+            </p>
+            <div class="chip-wrap">
+              <span class="chip chip-teal">Cybersecurity</span>
+              <span class="chip chip-teal">Full-Stack Web Dev</span>
+              <span class="chip chip-teal">Software Engineering</span>
+              <span class="chip chip-teal">Problem Solving</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- C. Technical Skills -->
+    <section id="skills">
+      <div class="section-kicker">02 / Capabilities</div>
+      <h2>Technical Skills</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div>
+            <h3>Programming Languages</h3>
+            <p>Foundational programming experience across coursework, scripts, and CLI utilities.</p>
+            <div class="chip-wrap">
+              <span class="chip">Python</span>
+              <span class="chip">Java</span>
+              <span class="chip">C</span>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <h3>Web Development</h3>
+            <p>Building responsive frontends and structured API backends across academic and hackathon projects.</p>
+            <div class="chip-wrap">
+              <span class="chip">HTML5</span>
+              <span class="chip">CSS3</span>
+              <span class="chip">JavaScript</span>
+              <span class="chip">React</span>
+              <span class="chip">Node.js</span>
+              <span class="chip">FastAPI</span>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <h3>Cybersecurity</h3>
+            <p>Practical exposure to security testing tools, Linux environments, and core networking concepts.</p>
+            <div class="chip-wrap">
+              <span class="chip">Networking Fundamentals</span>
+              <span class="chip">Burp Suite</span>
+              <span class="chip">OWASP ZAP</span>
+              <span class="chip">Kali Linux</span>
+              <span class="chip">Parrot OS</span>
+              <span class="chip">Linux Fundamentals</span>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <h3>Databases</h3>
+            <p>Designing schemas and writing SQL queries for application data persistence.</p>
+            <div class="chip-wrap">
+              <span class="chip">MySQL</span>
+              <span class="chip">Database Fundamentals</span>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <h3>Development Tools</h3>
+            <p>Daily tooling for version control, API verification, and isolated virtual environments.</p>
+            <div class="chip-wrap">
+              <span class="chip">VS Code</span>
+              <span class="chip">Git</span>
+              <span class="chip">GitHub</span>
+              <span class="chip">Postman</span>
+              <span class="chip">VirtualBox</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- D. Verified Projects -->
+    <section id="projects">
+      <div class="section-kicker">03 / Portfolio</div>
+      <h2>Featured Projects</h2>
+      <div class="grid-2">
+        <article class="card">
+          <div>
+            <span class="status-tag">Full-Stack Web App</span>
+            <h3>Smart Classroom Allocation</h3>
+            <p>
+              Full-stack classroom and timetable allocation platform built independently with role-based scheduling logic,
+              hashed authentication (bcryptjs), and interactive timetable views.
+            </p>
+            <div class="chip-wrap">
+              <span class="chip">React</span>
+              <span class="chip">Node.js</span>
+              <span class="chip">Express</span>
+              <span class="chip">MongoDB</span>
+            </div>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/bnavalyal/Smart-Classroom-Allocation" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+            <a href="https://smart-classroom-allocation-frontend.vercel.app" target="_blank" rel="noopener noreferrer">Live Demo</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="status-tag">Security Prototype</span>
+            <h3>Secure File Sharing System</h3>
+            <p>
+              Learning prototype for code-based file transfer combining Python Flask endpoints with Fernet symmetric
+              encryption and client-side upload/retrieval pages.
+            </p>
+            <div class="chip-wrap">
+              <span class="chip">Python</span>
+              <span class="chip">Flask</span>
+              <span class="chip">Cryptography (Fernet)</span>
+              <span class="chip">HTML / JS</span>
+            </div>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/bnavalyal/Secure-File-Sharing-System" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="status-tag">Hackathon · Top 50 Teams</span>
+            <h3>Tattva (Build with Sarvam AI)</h3>
+            <p>
+              Curiosity-driven interactive learning graph frontend developed with Team CurioMinds and selected among the Top 50
+              teams at REVA University's Build with Sarvam AI Hackathon.
+            </p>
+            <div class="chip-wrap">
+              <span class="chip">React</span>
+              <span class="chip">TypeScript</span>
+              <span class="chip">Vite</span>
+            </div>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/bnavalyal/Tattva" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="status-tag">Security Tool</span>
+            <h3>URL &amp; Email Suspicious Checker</h3>
+            <p>
+              Rule-based Python PyQt5 desktop utility evaluating URLs and emails against static phishing heuristics such as IP
+              hosts, suspicious TLDs, and redirect indicators.
+            </p>
+            <div class="chip-wrap">
+              <span class="chip">Python</span>
+              <span class="chip">PyQt5</span>
+              <span class="chip">Regex</span>
+              <span class="chip">HTML</span>
+            </div>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/bnavalyal/-URL-Email-Suspicious-Checker" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="status-tag">Security Utility</span>
+            <h3>Password Strength Checker</h3>
+            <p>
+              Python CLI evaluator checking password resilience across five character-class criteria and providing clear
+              remediation suggestions.
+            </p>
+            <div class="chip-wrap">
+              <span class="chip">Python</span>
+              <span class="chip">Regular Expressions</span>
+            </div>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/bnavalyal/Password-Checker" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="status-tag">Systems Programming</span>
+            <h3>C Command-Line Line Editor</h3>
+            <p>
+              Modular ISO C11 line editor implementing dynamic line storage, file persistence, pattern search/replace, undo
+              history, and unit test verification.
+            </p>
+            <div class="chip-wrap">
+              <span class="chip">C (ISO C11)</span>
+              <span class="chip">GCC</span>
+              <span class="chip">Makefile</span>
+            </div>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/bnavalyal/c-line-editor" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- E. Portfolio Building Activities 1–4 -->
+    <section id="activities">
+      <div class="section-kicker">04 / Coursework (B25CS0311)</div>
+      <h2>Portfolio Building Activities (1–4)</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div>
+            <span class="status-tag">Activity 1</span>
+            <h3>VS Code Setup &amp; Hello World Starter</h3>
+            <p>
+              Configured the local development environment in Visual Studio Code and created introductory multi-language starter
+              programs (HTML, Java, Python).
+            </p>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/bnavalyal/Portfolio-Building-Activity-2" target="_blank" rel="noopener noreferrer">Starter Repository (Activity 2 Tour)</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="status-tag">Activity 2</span>
+            <h3>Git &amp; GitHub Setup</h3>
+            <p>
+              Initialized Git version control, configured repository remotes, practiced branching and commits, and documented VS
+              Code extension workflows on GitHub.
+            </p>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/bnavalyal/Portfolio-Building-Activity-2" target="_blank" rel="noopener noreferrer">Portfolio-Building-Activity-2</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="status-tag">Activity 3</span>
+            <h3>GitLens &amp; Live Share Collaboration</h3>
+            <p>
+              Explored inline commit attribution with GitLens and real-time pair-programming workflows with VS Code Live Share
+              during studio coursework.
+            </p>
+            <p class="note-muted">Studio collaboration exercise — partner repository URL omitted where not publicly published.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="status-tag">Activity 4</span>
+            <h3>LeetCode Practice Repository</h3>
+            <p>
+              Documented Python data-structure and algorithm practice with solution scripts, time/space notes, local tests, and
+              submission screenshots.
+            </p>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/bnavalyal/leetcode-solutions" target="_blank" rel="noopener noreferrer">leetcode-solutions</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- F. Achievements -->
+    <section id="achievements">
+      <div class="section-kicker">05 / Recognition</div>
+      <h2>Achievements &amp; Milestones</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div>
+            <div class="edu-meta">2025 &amp; 2026 · Bengaluru</div>
+            <h3>Leaders on Campus Cybersecurity Quiz</h3>
+            <p>Winner representing REVA University at The Times of India Leaders on Campus Cybersecurity Quiz (2025 &amp; 2026).</p>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <div class="edu-meta">REVA University Hackathon</div>
+            <h3>Build with Sarvam AI — Top 50 Teams</h3>
+            <p>Selected among the Top 50 teams with Team CurioMinds for designing the Tattva interactive AI learning frontend.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <div class="edu-meta">Coding Platforms</div>
+            <h3>HackerRank 3-Star Python Badge</h3>
+            <p>Completed mandatory algorithmic portfolio challenges in Python 3 with verified complexity analysis and test suites.</p>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/bnavalyal/HackerRank-3rdSem-Portfolio" target="_blank" rel="noopener noreferrer">HackerRank Portfolio Repo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- G. Learning Journey -->
+    <section id="learning">
+      <div class="section-kicker">06 / Continuous Growth</div>
+      <h2>Learning Journey</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div>
+            <h3>Cybersecurity &amp; Application Security</h3>
+            <p>
+              Currently studying HTTP request behavior, OWASP Top 10 concepts (SQL injection, XSS, CSRF, access control), and
+              network fundamentals while practicing in authorized lab environments.
+            </p>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <h3>Software Engineering &amp; Problem Solving</h3>
+            <p>
+              Building end-to-end projects with Python, FastAPI, JavaScript, React, and MySQL while strengthening algorithmic
+              thinking through HackerRank, LeetCode, and collaborative hackathons.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- H. Contact Section -->
+    <section id="contact">
+      <div class="section-kicker">07 / Connect</div>
+      <h2>Contact</h2>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <div class="contact-label">Email</div>
+          <div class="contact-val"><a href="mailto:bhoomikanavalyal@gmail.com">bhoomikanavalyal@gmail.com</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">GitHub</div>
+          <div class="contact-val"><a href="https://github.com/bnavalyal" target="_blank" rel="noopener noreferrer">github.com/bnavalyal</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">LinkedIn</div>
+          <div class="contact-val"><a href="https://www.linkedin.com/in/bhoomika-vijay-navalyal" target="_blank" rel="noopener noreferrer">in/bhoomika-vijay-navalyal</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">HackerRank</div>
+          <div class="contact-val"><a href="https://www.hackerrank.com/profile/bhoomikanavalyal" target="_blank" rel="noopener noreferrer">hackerrank.com/bhoomikanavalyal</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Bhoomika Vijay Navalyal · REVA University (B.Tech CSE) · Built for Portfolio Building (B25CS0311)</p>
+  </footer>
+
+  <script>
+    (function () {
+      const btn = document.getElementById("menuBtn");
+      const list = document.getElementById("navList");
+      if (!btn || !list) return;
+
+      btn.addEventListener("click", function () {
+        const isOpen = list.classList.toggle("open");
+        btn.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      list.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          list.classList.remove("open");
+          btn.setAttribute("aria-expanded", "false");
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
